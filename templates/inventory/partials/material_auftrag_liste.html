@@ -1,0 +1,21 @@
+{% if fehler %}<div class="alert alert-danger py-1">{{ fehler }}</div>{% endif %}
+<ul class="list-group list-group-flush mb-2">
+    {% for v in material_verbraeuche %}
+    <li class="list-group-item px-0 d-flex justify-content-between">
+        <span>{{ v.material.bezeichnung }}</span>
+        <strong>{{ v.menge }} {{ v.material.einheit }}</strong>
+    </li>
+    {% empty %}
+    <li class="list-group-item px-0 text-muted">Kein Materialverbrauch erfasst.</li>
+    {% endfor %}
+</ul>
+<form class="d-flex gap-2" hx-post="{% url 'inventory:material_verbrauchen' auftrag.id %}" hx-target="#material-auftrag-liste">
+    {% csrf_token %}
+    <select name="material_id" class="form-select form-select-sm">
+        {% for m in materialien %}
+        <option value="{{ m.id }}">{{ m.bezeichnung }} ({{ m.bestand }} {{ m.einheit }})</option>
+        {% endfor %}
+    </select>
+    <input type="number" step="0.01" name="menge" value="1.00" class="form-control form-control-sm" style="max-width: 90px;">
+    <button type="submit" class="btn btn-sm btn-primary">Verbrauchen</button>
+</form>

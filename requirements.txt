@@ -1,0 +1,7 @@
+Django>=5.1
+django-htmx>=1.19
+weasyprint>=62.0
+channels>=4.1
+pytest>=8.0
+pytest-django>=4.9
+ruff>=0.7

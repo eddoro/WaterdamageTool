@@ -1,0 +1,11 @@
+{% if fehler %}<div class="alert alert-danger py-1">{{ fehler }}</div>{% endif %}
+<ul class="list-group list-group-flush">
+    {% for termin in termine %}
+    <li class="list-group-item px-0">
+        <strong>{{ termin.titel }}</strong>
+        <div class="small text-muted">{{ termin.start_zeit|date:"d.m.Y H:i" }} – {{ termin.end_zeit|date:"H:i" }}</div>
+    </li>
+    {% empty %}
+    <li class="list-group-item px-0 text-muted">Keine Termine geplant.</li>
+    {% endfor %}
+</ul>

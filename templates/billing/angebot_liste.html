@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Angebote – Pluvius{% endblock %}
+{% block content %}
+<h2 class="mb-3">Angebote</h2>
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr><th>Nummer</th><th>Projekt</th><th>Status</th><th>Netto</th></tr>
+            </thead>
+            <tbody>
+            {% for item in angebote %}
+                <tr>
+                    <td><a href="{% url 'billing:angebot_detail' item.angebot.id %}">{{ item.angebot.angebotsnummer }}</a></td>
+                    <td>{{ item.angebot.projekt.projektnummer }} – {{ item.angebot.projekt.titel }}</td>
+                    <td>{{ item.angebot.get_status_display }}</td>
+                    <td>{{ item.netto }} €</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4" class="text-muted">Keine Angebote vorhanden.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

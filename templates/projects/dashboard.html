@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Übersicht – Pluvius{% endblock %}
+{% block content %}
+<h2 class="mb-3">Betriebsübersicht</h2>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="text-muted small">Sichtbare Projekte</div>
+            <div class="fs-2 fw-bold">{{ projekte_count }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="text-muted small">Offene Aufträge</div>
+            <div class="fs-2 fw-bold">{{ offene_auftraege_count }}</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="text-muted small">Eingesetzte Geräte</div>
+            <div class="fs-2 fw-bold">{{ geraete_eingesetzt_count }}</div>
+        </div>
+    </div>
+    {% if perm_rechnung_sehen %}
+    <div class="col-6 col-md-3">
+        <div class="card text-center p-3">
+            <div class="text-muted small">Rechnungen</div>
+            <div class="fs-2 fw-bold">{{ rechnungen_count }}</div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Aktuelle Projekte</h5>
+        <a href="{% url 'projects:projekt_liste' %}" class="btn btn-sm btn-outline-primary">Alle Projekte</a>
+    </div>
+    <div class="list-group list-group-flush">
+        {% for projekt in letzte_projekte %}
+        <a href="{% url 'projects:projekt_detail' projekt.id %}" class="list-group-item list-group-item-action">
+            <div class="d-flex justify-content-between">
+                <strong>{{ projekt.projektnummer }} – {{ projekt.titel }}</strong>
+                <span class="badge bg-secondary">{{ projekt.get_status_display }}</span>
+            </div>
+            <small class="text-muted">{{ projekt.kunde.name }} · {{ projekt.schadenadresse }}</small>
+        </a>
+        {% empty %}
+        <div class="list-group-item text-muted">Keine Projekte gefunden.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

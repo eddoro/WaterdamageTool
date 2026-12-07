@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <title>{% if ist_entwurf %}Rechnungsentwurf{% else %}{{ rechnung.rechnungsnummer }}{% endif %}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 25mm 20mm 25mm 20mm;
+            {% if standort.briefkopf %}
+            background-image: url("{{ standort.briefkopf.path }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            {% endif %}
+        }
+        body { font-family: sans-serif; font-size: 10pt; color: #222; }
+        .watermark {
+            border: 2px solid #c0392b;
+            color: #c0392b;
+            padding: 6px 12px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+        .header { display: flex; justify-content: space-between; margin-bottom: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+        th.num, td.num { text-align: right; }
+        .totals { margin-top: 16px; width: 45%; margin-left: auto; }
+        .notice { margin-top: 20px; font-size: 9pt; color: #444; }
+    </style>
+</head>
+<body>
+    {% if ist_entwurf %}
+    <div class="watermark">Rechnungsentwurf – noch nicht gebucht</div>
+    {% endif %}
+
+    <div class="header">
+        <div>
+            <strong>{{ standort.name }}</strong><br>
+            {{ standort.adresse|linebreaksbr }}
+        </div>
+        <div>
+            <strong>{% if ist_entwurf %}Rechnungsentwurf{% else %}{{ rechnung.rechnungsnummer }}{% endif %}</strong><br>
+            Projekt: {{ rechnung.projekt.projektnummer }}<br>
+            {% if rechnung.rechnungsdatum %}Datum: {{ rechnung.rechnungsdatum|date:"d.m.Y" }}<br>{% endif %}
+            {% if rechnung.faellig_am %}Fällig am: {{ rechnung.faellig_am|date:"d.m.Y" }}{% endif %}
+        </div>
+    </div>
+
+    <div>
+        <strong>Rechnungsempfänger:</strong><br>
+        {{ rechnung.kunde.name }}<br>
+        {{ rechnung.kunde.adresse|linebreaksbr }}
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Beschreibung</th>
+                <th class="num">Menge</th>
+                <th class="num">Einzelpreis</th>
+                <th class="num">Gesamt</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in positionen %}
+            <tr>
+                <td>{{ item.pos.beschreibung }}</td>
+                <td class="num">{{ item.pos.menge }} {{ item.pos.einheit }}</td>
+                <td class="num">{{ item.pos.einzelpreis }} €</td>
+                <td class="num">{{ item.gesamt }} €</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <table class="totals">
+        <tr><td>Netto</td><td class="num">{{ summen.netto }} €</td></tr>
+        <tr><td>USt ({{ summen.steuersatz }}%)</td><td class="num">{{ summen.steuerbetrag }} €</td></tr>
+        <tr><th>Gesamtbetrag Brutto</th><th class="num">{{ summen.brutto }} €</th></tr>
+    </table>
+
+    {% if rechnung.buchungskonto and rechnung.buchungskonto.steuer_hinweis %}
+    <div class="notice"><strong>Hinweis:</strong> {{ rechnung.buchungskonto.steuer_hinweis }}</div>
+    {% endif %}
+    <div class="notice">
+        Zahlungsziel: {{ rechnung.kunde.zahlungsziel_tage }} Tage.
+        {% if rechnung.kunde.skonto_prozent > 0 %}
+        Skonto: {{ rechnung.kunde.skonto_prozent }}% bei Zahlung innerhalb von {{ rechnung.kunde.skonto_tage }} Tagen.
+        {% endif %}
+    </div>
+</body>
+</html>

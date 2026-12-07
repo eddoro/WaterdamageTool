@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ rechnung.rechnungsnummer|default:"Rechnungsentwurf" }} – Pluvius{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h2 class="mb-0">
+            {% if ist_entwurf %}Rechnungsentwurf{% else %}{{ rechnung.rechnungsnummer }}{% endif %}
+        </h2>
+        <small class="text-muted">
+            {{ rechnung.get_typ_display }} · {{ rechnung.kunde.name }} · Status: {{ rechnung.get_status_display }}
+            {% if mahnstufe > 0 %} · <span class="text-danger fw-bold">Mahnstufe {{ mahnstufe }}</span>{% endif %}
+        </small>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'billing:rechnung_pdf' rechnung.id %}" class="btn btn-outline-secondary btn-sm">PDF</a>
+        {% if not ist_entwurf %}
+        <a href="{% url 'billing:rechnung_xml' rechnung.id %}" class="btn btn-outline-secondary btn-sm">XRechnung XML</a>
+        {% endif %}
+        {% if kann_bearbeiten and ist_entwurf %}
+        <form method="post" action="{% url 'billing:rechnung_buchen' rechnung.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success btn-sm">Rechnung buchen</button>
+        </form>
+        {% endif %}
+        {% if kann_bearbeiten and rechnung.status == 'BOOKED' %}
+        <form method="post" action="{% url 'billing:rechnung_sperren' rechnung.id %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-warning btn-sm">Sperren</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+{% if not ist_entwurf and rechnung.typ == 'RECHNUNG' and kann_bearbeiten %}
+<div class="card mb-3">
+    <div class="card-body d-flex flex-wrap gap-2 align-items-center">
+        <strong>Korrektur (gebuchte/gesperrte Rechnungen sind unveränderlich):</strong>
+        <form method="post" action="{% url 'billing:rechnung_stornieren' rechnung.id %}" class="d-flex gap-2">
+            {% csrf_token %}
+            <select name="typ" class="form-select form-select-sm w-auto">
+                <option value="STORNO">Stornorechnung</option>
+                <option value="GUTSCHRIFT">Gutschrift</option>
+            </select>
+            <input type="text" name="grund" placeholder="Begründung..." class="form-control form-control-sm">
+            <button type="submit" class="btn btn-outline-danger btn-sm">Erzeugen</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div id="rechnung-positionen">
+            {% include "billing/partials/rechnung_positionen.html" %}
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header bg-white"><h5 class="mb-0">Buchungskonto &amp; Zahlungsziel</h5></div>
+            <div class="card-body">
+                <p class="small mb-2">Zahlungsziel: {{ rechnung.kunde.zahlungsziel_tage }} Tage</p>
+                {% if ist_entwurf and kann_bearbeiten %}
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="set_konto">
+                    {{ konto_form.as_p }}
+                    <button type="submit" class="btn btn-outline-primary btn-sm w-100">Konto zuweisen</button>
+                </form>
+                {% else %}
+                <p class="mb-0"><strong>Konto:</strong> {{ rechnung.buchungskonto|default:"–" }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% if ist_entwurf and kann_bearbeiten %}
+        <div class="card">
+            <div class="card-header bg-white"><h5 class="mb-0">Position hinzufügen</h5></div>
+            <div class="card-body">
+                <form hx-post="{% url 'billing:rechnung_detail' rechnung.id %}" hx-target="#rechnung-positionen">
+                    {% csrf_token %}
+                    {{ pos_form.as_p }}
+                    <button type="submit" class="btn btn-primary w-100">Hinzufügen</button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

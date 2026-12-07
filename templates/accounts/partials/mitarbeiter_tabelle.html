@@ -1,0 +1,28 @@
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Personalnr.</th>
+                    <th>Name</th>
+                    <th>Abteilung</th>
+                    <th>Standort</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ma in mitarbeiter_liste %}
+                <tr>
+                    <td>{{ ma.personalnummer }}</td>
+                    <td>{{ ma.vorname }} {{ ma.nachname }}</td>
+                    <td>{{ ma.get_abteilung_display }}</td>
+                    <td>{{ ma.standort.code }}</td>
+                    <td>{% if ma.aktiv %}Aktiv{% else %}Inaktiv{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-muted">Keine Mitarbeiter vorhanden.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

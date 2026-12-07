@@ -1,0 +1,18 @@
+/* Pluvius basis stylesheet for mobile-friendly field and office views */
+body {
+    background-color: #f6f8fa;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.card {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.status-badge {
+    font-size: 0.85em;
+}

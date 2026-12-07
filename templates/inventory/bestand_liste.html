@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Geräte &amp; Material – Pluvius{% endblock %}
+{% block content %}
+<h2 class="mb-3">Geräte &amp; Materialbestand</h2>
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-white"><h5 class="mb-0">Geräte</h5></div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>Seriennr.</th><th>Bezeichnung</th><th>Status</th></tr></thead>
+                    <tbody>
+                    {% for g in geraete %}
+                        <tr><td>{{ g.seriennummer }}</td><td>{{ g.bezeichnung }}</td><td>{{ g.get_status_display }}</td></tr>
+                    {% empty %}
+                        <tr><td colspan="3" class="text-muted">Keine Geräte vorhanden.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-white"><h5 class="mb-0">Material</h5></div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Artikel</th><th>Bestand</th>
+                            {% if kann_preise %}<th>Einzelpreis</th>{% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for m in materialien %}
+                        <tr>
+                            <td>{{ m.bezeichnung }}</td>
+                            <td>{{ m.bestand }} {{ m.einheit }}</td>
+                            {% if kann_preise %}<td>{{ m.einzelpreis }} €</td>{% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="3" class="text-muted">Kein Material vorhanden.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+<div class="card">
+    <div class="table-responsive">
+        <table class="table mb-0">
+            <thead><tr><th>Beschreibung</th><th>Menge</th><th>Einzelpreis</th></tr></thead>
+            <tbody>
+            {% for pos in positionen %}
+                <tr>
+                    <td>{{ pos.beschreibung }}</td>
+                    <td>{{ pos.menge }} {{ pos.einheit }}</td>
+                    <td>{{ pos.einzelpreis }} €</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3" class="text-muted">Keine Positionen erfasst.</td></tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr><td colspan="2">Netto</td><td>{{ summen.netto }} €</td></tr>
+                <tr><td colspan="2">USt ({{ summen.steuersatz }}%)</td><td>{{ summen.steuerbetrag }} €</td></tr>
+                <tr class="table-light"><th colspan="2">Brutto</th><th>{{ summen.brutto }} €</th></tr>
+            </tfoot>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<ul class="list-group list-group-flush">
+    {% for bericht in berichte %}
+    <li class="list-group-item px-0">
+        <strong>{{ bericht.titel }}</strong>
+        <div class="small">{{ bericht.inhalt }}</div>
+        {% if bericht.feuchtigkeitsmessung %}
+        <div class="small text-info">Messung: {{ bericht.feuchtigkeitsmessung }}</div>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item px-0 text-muted">Keine Berichte erfasst.</li>
+    {% endfor %}
+</ul>

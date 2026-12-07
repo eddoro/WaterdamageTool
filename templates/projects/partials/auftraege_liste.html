@@ -1,0 +1,16 @@
+<div class="card">
+    <div class="card-header bg-white"><h5 class="mb-0">Aufträge</h5></div>
+    <div class="list-group list-group-flush">
+        {% for auftrag in auftraege %}
+        <a href="{% url 'projects:auftrag_detail' auftrag.id %}" class="list-group-item list-group-item-action">
+            <div class="d-flex justify-content-between">
+                <strong>{{ auftrag.auftragsnummer }} – {{ auftrag.titel }}</strong>
+                <span class="badge bg-info text-dark">{{ auftrag.get_abteilung_display }}</span>
+            </div>
+            <small class="text-muted">Status: {{ auftrag.get_status_display }}</small>
+        </a>
+        {% empty %}
+        <div class="list-group-item text-muted">Noch keine Aufträge angelegt.</div>
+        {% endfor %}
+    </div>
+</div>

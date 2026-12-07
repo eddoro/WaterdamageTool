@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ dokument.titel }} – Pluvius{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white"><h4 class="mb-0">{{ dokument.titel }}</h4></div>
+    <div class="card-body">
+        <p><strong>Typ:</strong> {{ dokument.get_typ_display }}</p>
+        <p><strong>Auftrag:</strong> {{ dokument.auftrag.auftragsnummer }}</p>
+        <p><strong>Extern sichtbar:</strong> {{ dokument.extern_sichtbar|yesno:"Ja,Nein" }}</p>
+    </div>
+</div>
+{% endblock %}

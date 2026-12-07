@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Profil – Pluvius{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white"><h4 class="mb-0">Benutzerprofil</h4></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Benutzername</dt><dd class="col-sm-9">{{ benutzer.username }}</dd>
+            <dt class="col-sm-3">Rolle</dt><dd class="col-sm-9">{{ benutzer.get_rolle_display }}</dd>
+            <dt class="col-sm-3">Standort</dt><dd class="col-sm-9">{{ benutzer.standort|default:"Alle / Nicht zugewiesen" }}</dd>
+            <dt class="col-sm-3">Spezialrechte</dt>
+            <dd class="col-sm-9">
+                {% if benutzer.can_quote %}<span class="badge bg-info text-dark">Angebote</span>{% endif %}
+                {% if benutzer.can_invoice %}<span class="badge bg-info text-dark">Rechnungen</span>{% endif %}
+                {% if benutzer.can_accounting %}<span class="badge bg-info text-dark">Buchhaltung</span>{% endif %}
+                {% if benutzer.can_archive %}<span class="badge bg-info text-dark">Archiv</span>{% endif %}
+                {% if benutzer.can_view_external_docs %}<span class="badge bg-secondary">Externe Dokumente</span>{% endif %}
+            </dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

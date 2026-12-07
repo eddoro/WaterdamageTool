@@ -1,0 +1,15 @@
+<ul class="list-group list-group-flush">
+    {% for dok in dokumente %}
+    <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+        <div>
+            <a href="{% url 'projects:dokument_detail' dok.id %}">{{ dok.titel }}</a>
+            <span class="badge bg-light text-dark">{{ dok.get_typ_display }}</span>
+        </div>
+        {% if dok.extern_sichtbar %}
+        <span class="badge bg-success">Extern sichtbar</span>
+        {% endif %}
+    </li>
+    {% empty %}
+    <li class="list-group-item px-0 text-muted">Keine sichtbaren Dokumente.</li>
+    {% endfor %}
+</ul>
